@@ -33,12 +33,13 @@ Decidido por ele:
 Não testado:
 - Conversão e exportação pela interface no Windows, de ponta a ponta, feitas por ele (barra de progresso, `os.startfile` de "Abrir relatório"/"Abrir pasta").
 - Player com uma origem pesada (ProRes 4K, longa inteira): pode ficar abaixo de 24 fps; ele mostra o quadro mais recente que chegar.
-- O WAV num DCP de verdade.
+- Tocar num servidor de cinema com saída de Libras (ou no easyDCP Player de demonstração).
 
 ## Próximos passos, na ordem
-1. Validar: converter o mesmo vídeo no programa antigo e neste, comparar (o antigo fica na pasta Downloads dele, `Sign-Language-Video-Encoding-master_05`, com ffmpeg 3.4.2 próprio) e testar o WAV novo no DCP-o-matic, que está instalado na máquina. Atenção ao formato: o WAV novo é PCM simples, o antigo é WAVE_FORMAT_EXTENSIBLE.
+1. Validação no DCP-o-matic 2.18.43: FEITA em 17/12/2026, ver `docs/validacao-dcp-o-matic.md` (canal 15 idêntico byte a byte, libdcp OK, CPL com SLVS e `bzs`; o MXF não leva rótulo MCA do canal 15, é do DCP-o-matic). Ferramenta de conferência: `ferramentas/conferir_dcp.py`. Material do teste em `U:\SITES\LIBRAS_PARA_DCP\validacao` (fora do repositório).
+   Falta: converter o mesmo vídeo no programa antigo (fica na pasta Downloads dele, `Sign-Language-Video-Encoding-master_05`, só interface gráfica) e comparar; tocar num servidor de cinema.
 2. Manual de uso em PDF, poucas páginas, salvo em `docs/Manual de uso.pdf` (o `montar.py` já copia para a raiz da pasta final): o que o programa faz, requisitos, passo a passo de cada aba com captura de tela feita no Windows, o que cada opção significa, como ler o relatório, onde o WAV entra no DCP-o-matic.
-3. Depois de validado no DCP: tirar o aviso "not yet validated" do README/LEIA-ME e publicar uma Release sem a marca de pré-lançamento.
+3. Depois de tocar num servidor de cinema: publicar uma Release sem a marca de pré-lançamento.
 
 ## Pequenos pendentes
 - `lancador/recursos.rc` diz versão 1.0.0; o README diz 0.1. Acertar na próxima recompilação do `.exe`.

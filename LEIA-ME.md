@@ -6,7 +6,14 @@ Converte um vídeo de Libras no arquivo WAV que carrega esse vídeo no canal 15 
 
 ![Janela principal, aba Converter](docs/captura-converter.png)
 
-> **Estado: versão 0.1, ainda não validada num DCP de verdade.** Os 17 testes automáticos passam no Linux (ffmpeg 6.1.1) e no Windows 11 (ffmpeg 9.0). O WAV ainda não foi tocado a partir de um DCP pronto num servidor de cinema. Confira o resultado antes de entregar.
+> **Estado: versão 0.1.** Os 17 testes automáticos passam no Linux (ffmpeg 6.1.1) e no Windows 11 (ffmpeg 9.0). Num DCP de teste feito no DCP-o-matic 2.18.43, o canal 15 saiu **idêntico byte a byte** ao WAV, o DCP passou na verificação da libdcp e a CPL traz o rótulo SLVS e a extensão de Libras ([detalhes](docs/validacao-dcp-o-matic.md)). Ainda não foi tocado num servidor de cinema: confira o resultado antes de entregar.
+
+## No DCP-o-matic
+
+1. DCP com **16 canais** de áudio.
+2. Na matriz de áudio do WAV de Libras, **desmarque o C** e marque só o canal 15 ("Sign"). O DCP-o-matic manda todo WAV mono para o central; se ficar assim, os dados tocam como ruído alto na caixa central. Ganho em 0 dB, sem fade nem processamento: qualquer mudança nas amostras estraga o vídeo.
+3. Nos metadados do DCP, preencha o idioma do vídeo de Libras (`bzs`).
+4. Depois de gerar o DCP (sem criptografia), confira: `python ferramentas/conferir_dcp.py "PASTA_DO_DCP" "original.wav"`. Tem que dar **IDÊNTICO** e **APROVADO**.
 
 ## O que faz
 
@@ -60,7 +67,8 @@ Baixa o Python portátil ([python-build-standalone](https://github.com/astral-sh
 app/            motor (libras_dcp.py), interface (libras_dcp_gui.py), player (reprodutor.py),
                 textos em inglês (idiomas.py), testes, ícone
 lancador/       código em C do .exe, recursos e o .exe compilado
-ferramentas/    montar.py (monta a pasta final), fazer_icone.py (desenha o ícone)
+ferramentas/    montar.py (monta a pasta final), conferir_dcp.py (confere o canal 15 de um DCP pronto),
+                fazer_icone.py (desenha o ícone)
 docs/           especificação, decisões e histórico do projeto
 ```
 

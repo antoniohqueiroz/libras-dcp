@@ -8,7 +8,7 @@ The name comes from Libras, Brazilian Sign Language, but the output works for an
 
 ![Main window, Convert tab](docs/captura-converter.png)
 
-> **Status: version 0.1, not yet validated in a real DCP.** All 17 automated tests pass on Linux (ffmpeg 6.1.1) and on Windows 11 (ffmpeg 9.0). The WAV has not yet been played back from a finished DCP in a cinema server. Check the result before delivering it.
+> **Status: version 0.1.** All 17 automated tests pass on Linux (ffmpeg 6.1.1) and on Windows 11 (ffmpeg 9.0). In a test DCP made with DCP-o-matic 2.18.43, channel 15 came out **bit-identical** to the WAV, the DCP passed libdcp verification, and the CPL carries the SLVS label and the sign language extension ([details, in Portuguese](docs/validacao-dcp-o-matic.md)). Not yet played back on a cinema server: check the result before delivering it.
 
 ## What it does
 
@@ -96,7 +96,21 @@ Export the interpreter at 480×640 or any portrait size, 24 fps, no audio. H.264
 
 ### In the DCP
 
-Put the WAV on **channel 15** of the soundtrack. Labelling the channel as SLVS and adding the `http://isdcf.com/2017/10/SignLanguageVideo` extension with the language tag to the CPL is done by the DCP mastering tool, not by this program.
+Put the WAV on **channel 15** of a 16-channel soundtrack. Labelling the channel as SLVS and adding the `http://isdcf.com/2017/10/SignLanguageVideo` extension with the language tag to the CPL is done by the DCP mastering tool, not by this program.
+
+In **DCP-o-matic** (tested with 2.18.43):
+
+1. Set the DCP to 16 audio channels.
+2. In the audio mapping of the sign language WAV, **untick C** (DCP-o-matic sends every mono WAV to the centre channel by default, which would play the data as loud noise) and tick only channel 15 ("Sign"). Keep the gain at 0 dB, with no fades or audio processing: any change to the samples breaks the video.
+3. Set the sign language video language in the DCP metadata (Brazilian Sign Language is `bzs`).
+
+Then check the finished, unencrypted DCP:
+
+```
+python ferramentas/conferir_dcp.py "DCP_FOLDER" "original.wav"
+```
+
+It reads the CPL labels, pulls channel 15 out of the audio MXF without conversion, compares it byte by byte with the original WAV and runs the full check. You want **IDÊNTICO** (identical) and **APROVADO** (approved).
 
 ## Command line
 
@@ -149,7 +163,8 @@ Downloads the portable Python from [python-build-standalone](https://github.com/
 app/            engine (libras_dcp.py), interface (libras_dcp_gui.py), player (reprodutor.py),
                 English texts (idiomas.py), tests, icon
 lancador/       C source of the launcher, resources and the compiled .exe
-ferramentas/    montar.py (builds the Windows folder), fazer_icone.py (draws the icon)
+ferramentas/    montar.py (builds the Windows folder), conferir_dcp.py (checks channel 15 of a finished DCP),
+                fazer_icone.py (draws the icon)
 docs/           format specification and design decisions (Portuguese)
 ```
 
