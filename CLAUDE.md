@@ -23,7 +23,7 @@ Feito:
 - 17/12/2026, a pedido dele: menu padrão do Windows (Arquivo, Configurações, Ajuda), idioma português/inglês no menu (salvo em `libras_dcp_config.json`), barra de título escura, player dentro da janela nas duas abas (`app/reprodutor.py`: tela 360x480, linha do tempo arrastável, quadro a quadro, atalhos), prévia de enquadramento na aba Converter (arrastar, roda do mouse, Caber/Preencher/Centralizar; motor com `enquadramento={zoom, dx, dy}`), exportação MP4 H.264 além do WebM, aba renomeada para "Conferir e assistir". 17 testes passando no Windows.
 - O player do WAV lê os blocos direto do arquivo (cada bloco se decodifica sozinho), sem extrair o vídeo inteiro.
 - `.exe` montado e aberto no Windows: a janela abre com tema escuro, escala certa e ícone.
-- Preparado para publicar (git local iniciado, sem commit; ainda não enviado ao GitHub): repositório público `antoniohqueiroz/libras-dcp`, licença GPL-3.0 (aviso BSD do script ISDCF em `NOTICE`). `README.md` em inglês, `LEIA-ME.md` em português. A pasta montada vai como arquivo de Release.
+- Publicado em 17/12/2026: https://github.com/antoniohqueiroz/libras-dcp (público), Release v0.1.0 como pré-lançamento com `Libras-para-DCP-0.1.0-windows-x64.zip`. Commits com o email anônimo do GitHub (configurado só neste repositório). Licença GPL-3.0 (aviso BSD do script ISDCF em `NOTICE`). `README.md` em inglês, `LEIA-ME.md` em português. A pasta montada vai como arquivo de Release.
 
 Decidido por ele:
 - Repositório na conta pessoal `antoniohqueiroz` (dá para transferir para uma organização depois).
