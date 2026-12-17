@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+/dist/
+/.cache/
+/app/python/
+/app/libras_dcp_config.json
+/app/ffmpeg/*.exe
+*.wav
+*.webm
+*_relatorio.txt
+/lancador/*.o
+/lancador/icone.ico
+/ferramentas/icone_1024.png
+/ferramentas/icone_previa.png

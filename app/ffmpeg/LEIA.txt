@@ -1,0 +1,2 @@
+Opcional: coloque aqui ffmpeg.exe, ffprobe.exe e ffplay.exe para o programa usar estes
+em vez do ffmpeg instalado no computador.

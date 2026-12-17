@@ -1,0 +1,50 @@
+# Libras para DCP — contexto para continuar
+
+Ferramenta da Setup Filmes (Antonio H. Queiroz) que converte vídeo de Libras no WAV do canal 15 do DCP (ISDCF Doc13). Substitui o programa de terceiros "Sign-Language-Video-Encoding-master" (só executável, sem fonte) que ele usava. Leia `LEIA-ME.md` e `docs/especificacao.md` antes de mexer. O `README.md` é a versão em inglês para o GitHub; mudou um, mude o outro.
+
+## Regras do projeto
+- Todo texto para o usuário (interface, log, relatório, README, manual) em português do Brasil. Tom direto, sem discurso comercial.
+- Só biblioteca padrão do Python. Nada de pip no programa.
+- Conferir versões de dependências e ferramentas por busca na web, não de memória.
+- Vermelho da marca: #B70003, usado só no botão principal, na barra de progresso e no ícone.
+- Ajustes pontuais: alterar só o que foi pedido, sem reescrever arquivos inteiros.
+- Não publicar nome de cliente ou de filme em código, testes ou capturas de tela.
+
+## Como rodar
+- Testes: `python app/teste_libras_dcp.py` (17 testes, cerca de 90 s; precisa de ffmpeg com libvpx-vp9 e libx264). O teste da interface abre a janela por 3 s no Windows e usa `xvfb-run` no Linux.
+- Textos: o português fica no código, dentro de `t("...")`; a tradução inglesa fica em `app/idiomas.py`. `test_traducoes` acusa texto sem tradução.
+- Interface: `python app/libras_dcp_gui.py`.
+- Pasta final para Windows: `python ferramentas/montar.py` → `dist/Libras para DCP/` e o zip.
+
+## Estado em 17/12/2026
+Feito:
+- Motor e linha de comando (`converter`, `conferir`, `extrair`, `tocar`), interface com tema escuro, ícone (mão na configuração da letra L), lançador `.exe` em C compilado com MinGW, script de montagem com Python portátil 3.13.18 (python-build-standalone, tag 20261215, SHA-256 fixado).
+- 14 testes passando em Linux (ffmpeg 6.1.1) e no Windows 11 (ffmpeg 9.0 via winget, Python 3.10 do sistema), 28 s.
+- 17/12/2026, a pedido dele: menu padrão do Windows (Arquivo, Configurações, Ajuda), idioma português/inglês no menu (salvo em `libras_dcp_config.json`), barra de título escura, player dentro da janela nas duas abas (`app/reprodutor.py`: tela 360x480, linha do tempo arrastável, quadro a quadro, atalhos), prévia de enquadramento na aba Converter (arrastar, roda do mouse, Caber/Preencher/Centralizar; motor com `enquadramento={zoom, dx, dy}`), exportação MP4 H.264 além do WebM, aba renomeada para "Conferir e assistir". 17 testes passando no Windows.
+- O player do WAV lê os blocos direto do arquivo (cada bloco se decodifica sozinho), sem extrair o vídeo inteiro.
+- `.exe` montado e aberto no Windows: a janela abre com tema escuro, escala certa e ícone.
+- Preparado para publicar (git local iniciado, sem commit; ainda não enviado ao GitHub): repositório público `antoniohqueiroz/libras-dcp`, licença GPL-3.0 (aviso BSD do script ISDCF em `NOTICE`). `README.md` em inglês, `LEIA-ME.md` em português. A pasta montada vai como arquivo de Release.
+
+Decidido por ele:
+- Repositório na conta pessoal `antoniohqueiroz` (dá para transferir para uma organização depois).
+- Licença GPL-3.0.
+- ffmpeg não vai junto; o programa usa o da máquina (`winget install ffmpeg`).
+
+Não testado:
+- Conversão e exportação pela interface no Windows, de ponta a ponta, feitas por ele (barra de progresso, `os.startfile` de "Abrir relatório"/"Abrir pasta").
+- Player com uma origem pesada (ProRes 4K, longa inteira): pode ficar abaixo de 24 fps; ele mostra o quadro mais recente que chegar.
+- O WAV num DCP de verdade.
+
+## Próximos passos, na ordem
+1. Validar: converter o mesmo vídeo no programa antigo e neste, comparar (o antigo fica na pasta Downloads dele, `Sign-Language-Video-Encoding-master_05`, com ffmpeg 3.4.2 próprio) e testar o WAV novo no DCP-o-matic, que está instalado na máquina. Atenção ao formato: o WAV novo é PCM simples, o antigo é WAVE_FORMAT_EXTENSIBLE.
+2. Manual de uso em PDF, poucas páginas, salvo em `docs/Manual de uso.pdf` (o `montar.py` já copia para a raiz da pasta final): o que o programa faz, requisitos, passo a passo de cada aba com captura de tela feita no Windows, o que cada opção significa, como ler o relatório, onde o WAV entra no DCP-o-matic.
+3. Depois de validado no DCP: tirar o aviso "not yet validated" do README/LEIA-ME e publicar uma Release sem a marca de pré-lançamento.
+
+## Pequenos pendentes
+- `lancador/recursos.rc` diz versão 1.0.0; o README diz 0.1. Acertar na próxima recompilação do `.exe`.
+
+## Detalhes que poupam tempo
+- O timeline de origem no Resolve é 480x640 a 24 fps; o export intermediário pode ser H.264 ou ProRes, sem áudio.
+- Um longa de 77 min tem 110.720 frames a 24 fps e gera um WAV de cerca de 665 MB.
+- `lancador/Libras para DCP.exe` roda `app\python\pythonw.exe -E -s app\libras_dcp_gui.py`. Não usar `-I`: tira a pasta do script do caminho de importação.
+- Wine não funcionou no ambiente onde isto foi construído, por isso o `.exe` saiu sem teste.
