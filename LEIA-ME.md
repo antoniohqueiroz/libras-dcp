@@ -6,7 +6,7 @@ Converte um vídeo de Libras no arquivo WAV que carrega esse vídeo no canal 15 
 
 ![Janela principal, aba Converter](docs/captura-converter.png)
 
-> **Estado: versão 0.1.** Os 17 testes automáticos passam no Linux (ffmpeg 6.1.1) e no Windows 11 (ffmpeg 9.0). Num DCP de teste feito no DCP-o-matic 2.18.43, o canal 15 saiu **idêntico byte a byte** ao WAV, o DCP passou na verificação da libdcp e a CPL traz o rótulo SLVS e a extensão de Libras ([detalhes](docs/validacao-dcp-o-matic.md)). Ainda não foi tocado num servidor de cinema: confira o resultado antes de entregar.
+> **Estado: versão 0.1.** Os 17 testes automáticos passam no Linux (ffmpeg 6.1.1) e no Windows 11 (ffmpeg 9.0). Num DCP de teste feito no DCP-o-matic 2.18.43, o canal 15 saiu **idêntico byte a byte** ao WAV, o DCP passou na verificação da libdcp e a CPL traz o rótulo SLVS e a extensão de Libras ([detalhes](docs/validacao-dcp-o-matic.md)). O programa já foi usado para fazer DCP de filme. Falta validar numa sala de cinema com sistema de Libras.
 
 ## No DCP-o-matic
 

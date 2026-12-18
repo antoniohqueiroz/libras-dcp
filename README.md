@@ -8,7 +8,7 @@ The name comes from Libras, Brazilian Sign Language, but the output works for an
 
 ![Main window, Convert tab](docs/captura-converter.png)
 
-> **Status: version 0.1.** All 17 automated tests pass on Linux (ffmpeg 6.1.1) and on Windows 11 (ffmpeg 9.0). In a test DCP made with DCP-o-matic 2.18.43, channel 15 came out **bit-identical** to the WAV, the DCP passed libdcp verification, and the CPL carries the SLVS label and the sign language extension ([details, in Portuguese](docs/validacao-dcp-o-matic.md)). Not yet played back on a cinema server: check the result before delivering it.
+> **Status: version 0.1.** All 17 automated tests pass on Linux (ffmpeg 6.1.1) and on Windows 11 (ffmpeg 9.0). In a test DCP made with DCP-o-matic 2.18.43, channel 15 came out **bit-identical** to the WAV, the DCP passed libdcp verification, and the CPL carries the SLVS label and the sign language extension ([details, in Portuguese](docs/validacao-dcp-o-matic.md)). The tool has already been used to make a feature DCP. Not yet validated in a cinema with a sign language system.
 
 ## What it does
 

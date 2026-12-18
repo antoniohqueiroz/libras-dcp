@@ -34,6 +34,7 @@ Não testado:
 - Conversão e exportação pela interface no Windows, de ponta a ponta, feitas por ele (barra de progresso, `os.startfile` de "Abrir relatório"/"Abrir pasta").
 - Player com uma origem pesada (ProRes 4K, longa inteira): pode ficar abaixo de 24 fps; ele mostra o quadro mais recente que chegar.
 - Tocar num servidor de cinema com saída de Libras (ou no easyDCP Player de demonstração).
+  Em 18/12/2026 ele contou que já fez um DCP de filme com o programa; só falta a validação numa sala com sistema de Libras. Notas da Release, LEIA-ME e README atualizados para dizer isso.
 
 ## Próximos passos, na ordem
 1. Validação no DCP-o-matic 2.18.43: FEITA em 17/12/2026, ver `docs/validacao-dcp-o-matic.md` (canal 15 idêntico byte a byte, libdcp OK, CPL com SLVS e `bzs`; o MXF não leva rótulo MCA do canal 15, é do DCP-o-matic). Ferramenta de conferência: `ferramentas/conferir_dcp.py`. Material do teste em `U:\SITES\LIBRAS_PARA_DCP\validacao` (fora do repositório).
