@@ -47,7 +47,21 @@ O WAV deste programa é PCM simples (formato 1), e o do programa antigo é WAVE_
 - O DCP foi gerado com `dcpomatic2_cli`, SMPTE, 2K.
 - O canal 15 foi extraído do MXF com `ffmpeg -c:a copy -f s24le` (sem decodificar nem converter) e separado em Python.
 
+## Comparação com o programa antigo (18/12/2026)
+
+O mesmo vídeo de teste (1920x1080, 16:9, 30 s) foi convertido no programa antigo (Sign-Language-Video-Encoding-master) e conferido com `libras_dcp.py conferir`.
+
+| Item | Programa antigo | Este programa |
+| --- | --- | --- |
+| WAV | PCM 48 kHz 24 bits mono, cabeçalho WAVE_FORMAT_EXTENSIBLE com bloco LIST (ffmpeg 3.4) | PCM 48 kHz 24 bits mono, cabeçalho PCM simples |
+| Blocos | 15 blocos de 288000 bytes, cabeçalhos válidos | igual |
+| Quadros | 720 a 24 fps, quadro-chave a cada 48 | igual |
+| Vídeo VP9 | **480x270** (manteve o 16:9, só reduziu a largura) | 480x640 (16:9 encaixado com barras pretas) |
+| Veredito da conferência | REPROVADO (tamanho fora do Doc13) | APROVADO |
+
+O programa antigo não ajusta a imagem para 480x640: ele espera que o vídeo de entrada já venha nesse formato. Com uma origem em outra proporção, o resultado fica fora da norma, e o comportamento de um servidor de cinema com um vídeo de 480x270 é incerto. Com origem já em 480x640, que é o fluxo usual (timeline 480x640 no Resolve), os dois devem dar o mesmo tamanho.
+
 ## Ainda falta
 
 - Tocar o DCP num servidor de cinema com saída de Libras, ou no easyDCP Player de demonstração.
-- Converter o mesmo vídeo no programa antigo e comparar o resultado com o deste.
+- Opcional: converter no programa antigo um vídeo que já esteja em 480x640 e comparar de novo.
