@@ -164,8 +164,8 @@ app/            engine (libras_dcp.py), interface (libras_dcp_gui.py), player (r
                 English texts (idiomas.py), tests, icon
 lancador/       C source of the launcher, resources and the compiled .exe
 ferramentas/    montar.py (builds the Windows folder), conferir_dcp.py (checks channel 15 of a finished DCP),
-                fazer_icone.py (draws the icon)
-docs/           format specification and design decisions (Portuguese)
+                fazer_icone.py (draws the icon), gerar_manual.py (builds the manual PDF)
+docs/           format specification, design decisions and user manual (Portuguese; source in docs/manual/)
 ```
 
 Format details and the reasons behind each choice are in [docs/especificacao.md](docs/especificacao.md).

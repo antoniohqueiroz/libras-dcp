@@ -68,8 +68,8 @@ app/            motor (libras_dcp.py), interface (libras_dcp_gui.py), player (re
                 textos em inglês (idiomas.py), testes, ícone
 lancador/       código em C do .exe, recursos e o .exe compilado
 ferramentas/    montar.py (monta a pasta final), conferir_dcp.py (confere o canal 15 de um DCP pronto),
-                fazer_icone.py (desenha o ícone)
-docs/           especificação, decisões e histórico do projeto
+                fazer_icone.py (desenha o ícone), gerar_manual.py (gera o PDF do manual)
+docs/           especificação, decisões, histórico, manual de uso (PDF e a fonte em docs/manual/)
 ```
 
 ## Origem

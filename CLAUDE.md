@@ -39,7 +39,7 @@ Não testado:
 1. Validação no DCP-o-matic 2.18.43: FEITA em 17/12/2026, ver `docs/validacao-dcp-o-matic.md` (canal 15 idêntico byte a byte, libdcp OK, CPL com SLVS e `bzs`; o MXF não leva rótulo MCA do canal 15, é do DCP-o-matic). Ferramenta de conferência: `ferramentas/conferir_dcp.py`. Material do teste em `U:\SITES\LIBRAS_PARA_DCP\validacao` (fora do repositório).
    Comparação com o programa antigo: FEITA em 18/12/2026 (mesmo doc). Com origem 16:9 o antigo gera VP9 480x270 (não ajusta para 480x640) e a conferência reprova; blocos, quadros e quadros-chave iguais aos deste. O WAV dele está em `U:\SITES\LIBRAS_PARA_DCP\exemplo\interprete_1080.wav`.
    Falta: tocar num servidor de cinema.
-2. Manual de uso em PDF, poucas páginas, salvo em `docs/Manual de uso.pdf` (o `montar.py` já copia para a raiz da pasta final): o que o programa faz, requisitos, passo a passo de cada aba com captura de tela feita no Windows, o que cada opção significa, como ler o relatório, onde o WAV entra no DCP-o-matic.
+2. Manual de uso em PDF: FEITO em 18/12/2026, `docs/Manual de uso.pdf` (6 páginas; o `montar.py` copia para a raiz da pasta final e o menu Ajuda abre). A fonte é `docs/manual/manual.html` com as capturas ao lado; o PDF sai com `python ferramentas/gerar_manual.py` (Edge sem janela). As capturas foram feitas com o vídeo de exemplo (barras de cor) salvo em `U:\SITES\LIBRAS_PARA_DCP\exemplo\saida`. Mudou a interface, refazer as capturas e o PDF.
 3. Depois de tocar num servidor de cinema: publicar uma Release sem a marca de pré-lançamento.
 
 ## Pequenos pendentes

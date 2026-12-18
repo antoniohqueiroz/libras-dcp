@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Libras para DCP — Manual de uso</title>
+<!-- Fonte do "Manual de uso.pdf". Para gerar o PDF: python ferramentas/gerar_manual.py -->
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 18mm 18mm 18mm;
+    @bottom-left { content: "Libras para DCP 0.1 — Manual de uso"; font: 8pt "Segoe UI", sans-serif; color: #888; }
+    @bottom-right { content: counter(page) " / " counter(pages); font: 8pt "Segoe UI", sans-serif; color: #888; }
+  }
+  @page :first { @bottom-left { content: none; } }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font: 10pt/1.5 "Segoe UI", Arial, sans-serif; color: #1d1d1f; margin: 0; }
+  h1 { font-size: 24pt; line-height: 1.15; margin: 0 0 4pt; font-weight: 700; letter-spacing: -0.3pt; }
+  .sub { font-size: 11.5pt; color: #555; margin: 0 0 14pt; }
+  .versao { font-size: 8.5pt; color: #777; border-top: 1px solid #ccc; padding-top: 6pt; margin-bottom: 18pt; }
+  h2 { font-size: 14pt; margin: 20pt 0 6pt; padding-bottom: 3pt; border-bottom: 1.5px solid #1d1d1f; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 12pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+  code, .tecla { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9pt; background: #f0f0f2; padding: 0.5pt 3pt; border-radius: 2pt; }
+  .tecla { border: 1px solid #ccc; background: #fafafa; }
+  figure { margin: 8pt 0 12pt; break-inside: avoid; text-align: center; }
+  figure img { width: 100%; max-width: 150mm; border: 1px solid #bbb; }
+  figcaption { font-size: 8.5pt; color: #666; margin-top: 3pt; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 9.2pt; break-inside: auto; }
+  th, td { text-align: left; vertical-align: top; padding: 4pt 6pt; border-bottom: 1px solid #ddd; }
+  th { background: #f0f0f2; font-weight: 600; }
+  tr { break-inside: avoid; }
+  td:first-child { white-space: nowrap; font-weight: 600; }
+  .alerta { border-left: 3.5pt solid #1d1d1f; background: #f3f3f5; padding: 7pt 10pt; margin: 8pt 0 10pt; break-inside: avoid; }
+  .alerta p:last-child { margin-bottom: 0; }
+  .alerta strong:first-child { display: block; margin-bottom: 2pt; }
+  figure.lado { float: right; width: 62mm; margin: 2pt 0 8pt 12pt; }
+  figure.lado figcaption { text-align: left; }
+  h2 { clear: both; }
+  table.teclas td:first-child { width: 40mm; }
+  .quebra { break-before: page; }
+  .ok { color: #1a7f37; font-weight: 600; }
+  .at { color: #9a6700; font-weight: 600; }
+  .erro { font-weight: 700; }
+</style>
+</head>
+<body>
+
+<h1>Libras para DCP</h1>
+<p class="sub">Manual de uso: do vídeo de Libras ao canal 15 do DCP</p>
+<p class="versao">Versão 0.1 · Setup Filmes · dezembro de 2026 · Programa livre (GPL-3.0): github.com/antoniohqueiroz/libras-dcp</p>
+
+<h2>O que o programa faz</h2>
+<p>O vídeo de Libras de um filme não entra no DCP como imagem. A norma <strong>ISDCF Doc13</strong> manda codificar esse vídeo em VP9 (480x640, 24 fps) e guardar os dados dentro de uma trilha de áudio: um WAV mono que vai no <strong>canal 15</strong> do som do DCP. O servidor do cinema lê esse canal e manda o vídeo para o equipamento de acessibilidade, como celulares e óculos.</p>
+<p>O Libras para DCP faz esse WAV a partir do vídeo da intérprete, confere se ele segue a norma e deixa assistir ao vídeo que está dentro do WAV. Também confere WAVs gerados por outros programas.</p>
+
+<h2>Antes de começar</h2>
+<h3>Requisitos</h3>
+<ul>
+  <li>Windows 10 ou 11, 64 bits. O Python já vem dentro da pasta do programa.</li>
+  <li><strong>ffmpeg</strong> instalado. Se não tiver, abra o Terminal do Windows e rode <code>winget install ffmpeg</code>. Depois feche e abra o programa de novo.</li>
+</ul>
+<h3>Abrir o programa</h3>
+<p>Descompacte o zip e abra <strong>Libras para DCP.exe</strong>. Na primeira vez o Windows pode avisar que o editor é desconhecido, porque o programa não é assinado. Nesse caso clique em <em>Mais informações → Executar assim mesmo</em>.</p>
+<p>Para conferir se o ffmpeg foi encontrado, abra <strong>Configurações → Pasta do ffmpeg…</strong> e clique em <strong>Testar</strong>. Aparecem a versão e se o H.264 está disponível; o H.264 só é usado para exportar MP4. Se o ffmpeg estiver numa pasta fora do caminho do sistema, indique a pasta ali e clique em <strong>Salvar</strong>.</p>
+<h3>O vídeo de origem</h3>
+<ul>
+  <li>O ideal é exportar do editor (Resolve, Premiere) uma timeline <strong>480x640, 24 fps, sem áudio</strong>, em H.264 ou ProRes. Assim o enquadramento já sai pronto.</li>
+  <li>O vídeo de Libras deve ter <strong>a mesma duração do filme</strong> e começar no primeiro quadro dele. Se a intérprete entra depois, o começo fica em preto, mas o arquivo começa junto com o filme.</li>
+  <li>Outro tamanho ou proporção (1920x1080, por exemplo) também funciona: o programa ajusta para 480x640, e você escolhe como na prévia de enquadramento.</li>
+  <li>Origem em 23,976, 25 ou 30 fps é convertida para 24 fps, descartando ou repetindo quadros. O relatório avisa. Prefira exportar já em 24 fps.</li>
+</ul>
+
+<h2 class="quebra">Aba Converter</h2>
+<figure>
+  <img src="converter.png" alt="Aba Converter depois de uma conversão aprovada">
+  <figcaption>Aba Converter depois de uma conversão aprovada. À esquerda, a prévia; à direita, os arquivos, as opções e o resultado.</figcaption>
+</figure>
+<h3>Passo a passo</h3>
+<ol>
+  <li><strong>Vídeo de entrada → Escolher…</strong>, ou <span class="tecla">Ctrl+O</span>. Aparecem a resolução, os fps, o número de quadros e a duração, e a prévia mostra o vídeo como vai ficar no WAV.</li>
+  <li>Confira o enquadramento na prévia. Se precisar, ajuste: veja a seção seguinte.</li>
+  <li><strong>Pasta de saída</strong> e <strong>Nome do arquivo</strong> já vêm preenchidos: a mesma pasta do vídeo, com o nome terminado em <code>_SLVS_ch15</code>. Mude se quiser.</li>
+  <li>Em <strong>Frames do filme</strong>, informe a duração do filme, em quadros ou em <code>HH:MM:SS:FF</code>. É opcional, mas é a forma de o programa avisar se o vídeo de Libras está mais curto ou mais longo que o filme.</li>
+  <li>Clique em <strong>Converter</strong>. A barra mostra o andamento; <strong>Cancelar</strong> interrompe sem deixar arquivo pela metade. Um longa de 77 minutos gera um WAV de cerca de 665 MB.</li>
+  <li>No fim, o programa confere o WAV sozinho e mostra o veredito. <strong>Abrir relatório</strong> mostra o relatório e <strong>Abrir pasta</strong> abre a pasta de saída.</li>
+</ol>
+
+<h3>As opções</h3>
+<table>
+  <tr><th>Opção</th><th>O que faz</th></tr>
+  <tr><td>Qualidade</td><td><strong>Boa (mais lenta)</strong> é o padrão e dá imagem melhor no mesmo tamanho. <strong>Rápida</strong> usa os mesmos ajustes do script de referência da ISDCF; serve para testes.</td></tr>
+  <tr><td>Taxa de bits</td><td>576 kb/s é o padrão da norma e o limite é 1000. Só mude se souber o motivo. Se um trecho de 2 s não couber no bloco, o programa refaz só aquele trecho com taxa menor e anota no relatório.</td></tr>
+  <tr><td>Cor das faixas</td><td>Cor das sobras do quadro quando a imagem não cobre os 480x640: preto (padrão), branco, cinza, ou outra cor em <strong>Outra cor…</strong>.</td></tr>
+  <tr><td>Frames do filme</td><td>Duração do filme, para conferir contra a duração do vídeo de Libras (veja o passo 4).</td></tr>
+  <tr><td>Manter arquivos temporários</td><td>Guarda os pedaços intermediários. Só serve para investigar um problema.</td></tr>
+  <tr><td>Sobrescrever WAV existente</td><td>Sem essa opção, o programa pergunta antes de substituir um WAV com o mesmo nome.</td></tr>
+</table>
+
+<h3>Enquadramento</h3>
+<figure class="lado">
+  <img src="enquadramento.png" alt="Prévia de enquadramento com Preencher e a imagem deslocada">
+  <figcaption>Vídeo 16:9 com <strong>Preencher</strong> e a imagem arrastada para o lado (zoom 237%, posição −120 px).</figcaption>
+</figure>
+<p>O quadro da norma é vertical, 480x640 (3:4). Quando a origem tem outra proporção, o programa coloca a imagem inteira no centro, com faixas onde sobrar. Na prévia dá para mudar:</p>
+<ul>
+  <li><strong>Arrastar a imagem</strong> com o mouse para reposicionar.</li>
+  <li><strong>Roda do mouse</strong> ou o campo <strong>Zoom</strong> para aproximar ou afastar.</li>
+  <li><strong>Caber</strong>: imagem inteira no quadro, com faixas. <strong>Preencher</strong>: cobre o quadro todo, sem faixas, e recorta o que passar. <strong>Centralizar</strong>: volta a imagem para o centro sem mudar o zoom.</li>
+</ul>
+<p>O que aparece na prévia é exatamente o que vai para o WAV. Use os botões do player embaixo da prévia para checar o enquadramento em vários pontos do vídeo, já que a intérprete se mexe.</p>
+
+<h2 class="quebra">Aba Conferir e assistir</h2>
+<figure>
+  <img src="conferir.png" alt="Aba Conferir e assistir com o WAV aberto e a conferência aprovada">
+  <figcaption>Aba Conferir e assistir: o vídeo de dentro do WAV no player, a conferência aprovada e a exportação.</figcaption>
+</figure>
+<p>Serve para qualquer WAV de canal 15: o que acabou de ser gerado, um entregue por terceiros ou um tirado de um DCP.</p>
+<ol>
+  <li><strong>Arquivo WAV do canal 15 → Escolher…</strong>, ou <span class="tecla">Ctrl+Shift+O</span>. O vídeo de dentro do WAV aparece no player.</li>
+  <li><strong>Assistir:</strong> use o player para olhar o começo, o meio e o fim, e confirmar que é o vídeo certo, do filme certo, e que não está cortado.</li>
+  <li><strong>Conferir:</strong> se quiser, informe os <strong>Frames do filme</strong> e clique em <strong>Conferir</strong>. O resultado aparece embaixo do botão, item por item.</li>
+  <li><strong>Exportar vídeo</strong> tira o vídeo do WAV para mandar para aprovação. <strong>MP4 (H.264)</strong> abre em qualquer celular ou player. <strong>WebM (VP9)</strong> é o vídeo original do WAV, sem recodificar.</li>
+</ol>
+
+<h3>Player e atalhos</h3>
+<p>Os dois players, o da prévia e o do WAV, funcionam igual. Clique ou arraste na linha do tempo para ir a qualquer ponto. Os botões são: início, voltar 1 s, quadro anterior, reproduzir/pausar, próximo quadro, avançar 1 s e fim. Com o vídeo na tela:</p>
+<table class="teclas">
+  <tr><th>Tecla</th><th>Ação</th></tr>
+  <tr><td><span class="tecla">Espaço</span></td><td>Reproduzir ou pausar</td></tr>
+  <tr><td><span class="tecla">←</span> <span class="tecla">→</span></td><td>Quadro anterior ou próximo</td></tr>
+  <tr><td><span class="tecla">Shift</span> + <span class="tecla">←</span> <span class="tecla">→</span></td><td>Voltar ou avançar 1 segundo</td></tr>
+  <tr><td><span class="tecla">Home</span> <span class="tecla">End</span></td><td>Início ou fim</td></tr>
+</table>
+<p>Com uma origem pesada, como ProRes 4K, o player pode ficar abaixo de 24 quadros por segundo. Isso não afeta a conversão.</p>
+
+<h2>O relatório</h2>
+<p>Cada conversão grava, ao lado do WAV, um arquivo de texto com o mesmo nome terminado em <code>_relatorio.txt</code>. Guarde-o junto com o WAV, porque ele documenta a entrega. Ele tem cinco partes:</p>
+<table>
+  <tr><th>Parte</th><th>O que mostra</th></tr>
+  <tr><td>Entrada</td><td>Arquivo de origem, codec, resolução, fps, quadros e duração.</td></tr>
+  <tr><td>Ajustes</td><td>Qualidade, taxa de bits, cor das faixas, enquadramento, frames do filme e versão do ffmpeg.</td></tr>
+  <tr><td>Saída</td><td>Caminho do WAV, número de blocos de 2 s, quadros, duração e tempo de conversão.</td></tr>
+  <tr><td>Observações</td><td>O que o programa precisou fazer: redimensionar, mudar fps, refazer um trecho com taxa menor.</td></tr>
+  <tr><td>Conferência</td><td>Cada item com <span class="ok">[OK]</span>, <span class="at">[ATENÇÃO]</span> ou <span class="erro">[ERRO]</span>, e o veredito no fim.</td></tr>
+</table>
+<p>Os itens conferidos são: formato do WAV (mono, 48 kHz, 24 bits), cabeçalho de cada bloco, tamanho e fps do vídeo, número de quadros contra a origem e contra o filme, e um quadro-chave no começo de cada bloco de 2 s. Os vereditos possíveis são:</p>
+<ul>
+  <li><span class="ok">APROVADO</span>: o WAV segue o ISDCF Doc13.</li>
+  <li><span class="at">APROVADO COM RESSALVAS</span>: o WAV é válido, mas há itens de <strong>ATENÇÃO</strong>, por exemplo uma duração diferente da do filme. Leia esses itens e decida.</li>
+  <li><span class="erro">REPROVADO</span>: há erro de formato. Não use este WAV no DCP.</li>
+</ul>
+<p>O WAV pode ser até 2 s mais longo que o vídeo: o último bloco é completado com zeros. Isso é normal e o relatório explica.</p>
+
+<h2 class="quebra">No DCP-o-matic</h2>
+<p>Testado no DCP-o-matic 2.18.43: o canal 15 saiu idêntico, bit a bit, ao WAV gerado aqui.</p>
+<ol>
+  <li><strong>Conteúdo:</strong> adicione o WAV <code>…_SLVS_ch15.wav</code> junto com a imagem e o som do filme.</li>
+  <li><strong>Canais:</strong> na aba DCP, deixe o áudio com <strong>16 canais</strong>. Com menos que isso, não existe canal 15.</li>
+  <li><strong>Matriz de áudio do WAV de Libras:</strong> desmarque o <strong>C</strong> e marque só a coluna do canal 15, chamada <strong>Sign</strong> ou SL. Deixe o ganho em <strong>0 dB</strong>, sem fade, atraso nem processamento.</li>
+  <li><strong>Idioma:</strong> nos metadados do DCP, preencha o idioma do vídeo de Libras com <strong>Libras (bzs)</strong>.</li>
+  <li><strong>Posição:</strong> o WAV começa na posição 0 da timeline, junto com o primeiro quadro da imagem.</li>
+</ol>
+<div class="alerta">
+  <strong>O passo 3 é o mais importante.</strong>
+  <p>O DCP-o-matic manda todo WAV mono para o canal central. Se ficar assim, os dados do vídeo tocam como um ruído alto na caixa central do cinema. Qualquer ganho diferente de 0 dB, ou qualquer processamento, estraga o vídeo de Libras.</p>
+</div>
+<h3>Conferir o DCP pronto</h3>
+<p>Quem tem o código do programa pode conferir um DCP sem criptografia com a ferramenta <code>ferramentas/conferir_dcp.py</code>, que fica no repositório e não vem na pasta do programa:</p>
+<p><code>python ferramentas/conferir_dcp.py "PASTA_DO_DCP" "WAV_ORIGINAL.wav"</code></p>
+<p>Ela confere a identificação de Libras na CPL, tira o canal 15 do MXF sem conversão e compara com o WAV original. O resultado tem que ser <strong>IDÊNTICO</strong> e <strong>APROVADO</strong>.</p>
+
+<h2>Problemas comuns</h2>
+<table>
+  <tr><th>Sintoma</th><th>O que fazer</th></tr>
+  <tr><td>ffmpeg não encontrado</td><td>Rode <code>winget install ffmpeg</code>, feche e abra o programa. Ou indique a pasta em Configurações → Pasta do ffmpeg.</td></tr>
+  <tr><td>Exportar MP4 não funciona</td><td>O ffmpeg instalado não tem H.264 (libx264). Use WebM, ou instale o ffmpeg pelo winget.</td></tr>
+  <tr><td>ATENÇÃO na duração</td><td>O vídeo de Libras tem um número de quadros diferente do filme. Corrija na timeline e exporte de novo, com a mesma duração do filme.</td></tr>
+  <tr><td>REPROVADO num WAV de terceiros</td><td>Veja qual item deu ERRO. Um caso comum: um vídeo que não está em 480x640, porque o programa usado não ajustou o tamanho.</td></tr>
+  <tr><td>Ruído alto no cinema</td><td>O WAV foi para o canal central ou para outro canal de som. Refaça o DCP com o WAV só no canal 15 (veja o passo 3 acima).</td></tr>
+</table>
+<p>Menu <strong>Configurações → Idioma / Language</strong> troca a interface e o relatório para inglês. <strong>Ajuda → Norma ISDCF Doc13</strong> abre o texto da norma.</p>
+
+</body>
+</html>
